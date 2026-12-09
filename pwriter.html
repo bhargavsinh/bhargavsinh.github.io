@@ -1,24 +1,117 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=HR-Recruiter/pwriter.html"><link rel="canonical" href="https://bhargavsinh.github.io/HR-Recruiter/pwriter.html">
-<link rel="stylesheet" href="assets/css/bento-editorial.css?v=18.2.0">
-  <link rel="stylesheet" href="assets/css/swiss.css?v=19.0.0">
-  <link rel="stylesheet" href="assets/css/kingdom.css?v=19.0.1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pwriter | Bhargavsinh Sisodiya</title>
+  <meta name="description" content="pwriter | Advanced Deep AI Prompt Architect">
+  <meta name="author" content="Bhargavsinh Sisodiya">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://bhargavsinh.github.io/pwriter.html">
   <link rel="icon" type="image/png" href="assets/images/brand/brand-mark-192.png">
   <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/v19-0-2-fixes.css?v=19.0.2">
-  <link rel="stylesheet" href="assets/css/darbar-gate.css?v=19.0.4">
-  <link rel="stylesheet" href="assets/css/ux-friendly.css?v=19.0.5">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Bhargavsinh">
-  <link rel="stylesheet" href="assets/css/footer-chart.css?v=19.0.5">
-<link rel="stylesheet" href="assets/css/retro-2000s.css?v=20.3.0">
-<link rel="stylesheet" href="assets/css/lang-fonts.css?v=20.4.3">
-  <link rel="stylesheet" href="assets/css/protect-l4.css?v=18.1.3">
-</head><body data-protect><p>Redirecting to <a href="HR-Recruiter/pwriter.html">HR-Recruiter/pwriter.html</a>…</p>></script>
-  <script src="assets/js/protect-l4.js?v=18.1.3" defer>></script>
-  <script src="assets/js/darbar-gate.js?v=19.0.4"></script>
-  <script src="assets/js/footer-chart.js?v=19.0.5" defer></script>
-<script src="assets/js/retro-apply.js?v=20.3.0"></script>
-</body></html>
+  <link rel="stylesheet" href="assets/css/corporate.css?v=21.4">
+  <link rel="stylesheet" href="assets/css/content.css?v=21.4">
+  <link rel="stylesheet" href="assets/css/lang-fonts.css?v=21.4">
+  <link rel="stylesheet" href="assets/css/home-extra.css?v=21.4">
+  <link rel="stylesheet" href="assets/css/protect-l4.css?v=21.4">
+</head>
+<body data-protect>
+  <div data-include="header"></div>
+  <main id="main-content">
+    <div class="page-header">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a> · <a href="publications.html">Publications</a> · pwriter</nav>
+        <h1>pwriter</h1>
+      </div>
+    </div>
+    <div class="container">
+      <div class="oc">
+
+
+<header class="hero oc-hero" data-ui=""><span class="eyebrow">AI tool</span><p class="lead">Advanced Deep AI Prompt Architect.</p></header><div class="tool-grid"><div class="flex col">
+<div class="panel flex col">
+<div class="flex between ac">
+<h2>
+ Objective Core
+                        </h2>
+<button class="btn ghost" data-action="clearInput" type="button">
+ Clear
+                        </button>
+</div>
+<div class="flex col">
+<label class="kicker">Define The Objective</label>
+<textarea class="mono" id="raw-input" placeholder="What exactly do you want the AI to generate? Provide details, data, and context..."></textarea>
+</div>
+<div class="grid">
+<div class="box">
+<label>Target Engine</label>
+<select id="target">
+<option value="ChatGPT (GPT-4o)">ChatGPT (GPT-4o)</option>
+<option value="Claude 3.5 Sonnet">Claude 3.5</option>
+<option value="Gemini 1.5 Pro">Gemini 1.5 Pro</option>
+</select>
+</div>
+<div class="box">
+<label>Tone &amp; Voice</label>
+<select id="tone">
+<option value="Highly Professional &amp; Authoritative">Professional</option>
+<option value="Academic &amp; Research-focused">Academic</option>
+<option value="Direct, Concise &amp; Technical">Technical</option>
+<option value="Creative &amp; Engaging">Creative</option>
+</select>
+</div>
+<div class="box">
+<label>Output Structure Constraint</label>
+<select id="format">
+<option value="Structured Markdown with Clear Headers and Bullet Points">Structured Markdown</option>
+<option value="Clean Code Blocks with Inline Comments">Code &amp; Documentation</option>
+<option value="Valid JSON Object (Strictly NO extra text)">Strict JSON</option>
+<option value="Comprehensive Essay / Detailed Report">Detailed Report</option>
+</select>
+</div>
+</div>
+<button class="btn primary" data-action="generateDeepPrompt" type="button">
+                        Build 7-Layer Prompt 
+</button>
+</div>
+</div>
+<div class="flex col">
+<div class="panel flex col" id="output-container">
+<div class="flex col between">
+<div class="flex wrap">
+<span class="chip">ROLE</span>
+<span class="chip">CONTEXT</span>
+<span class="chip">OBJECTIVE</span>
+<span class="chip">THINKING</span>
+<span class="chip">FORMAT</span>
+<span class="chip">CONSTRAINTS</span>
+<span class="chip">QUALITY</span>
+</div>
+<div class="flex">
+<button class="btn ghost" data-action="copyToClipboard" type="button">
+ COPY
+                            </button>
+</div>
+</div>
+<pre class="mono" id="prompt-display">Awaiting parameters to construct 7-Layer Architecture...</pre>
+<div class="mono muted flex between ac">
+<span aria-live="polite" id="status-text">Status: Idle</span>
+<span id="word-count">Est. Length: 0 Words</span>
+</div>
+<div class="hidden flex col jc ac box" id="loader">
+<p>SYNTHESIZING 7-LAYER LOGIC...</p>
+</div>
+</div>
+</div></div>
+
+      </div>
+    </div>
+
+  </main>
+  <div data-include="footer"></div>
+  <script src="assets/js/protect-l4.js?v=21.4"></script>
+  <script src="assets/js/site.js?v=21.4"></script>
+  <script src="assets/js/content.js?v=21.4"></script>
+</body>
+</html>

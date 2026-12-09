@@ -1,33 +1,49 @@
-# BHARGAVSINH SISODIYA — Digital Estate (V18.1.0)
+# Bhargavsinh Sisodiya Portfolio — V21.4 Corporate
 
-Static site for GitHub Pages. No framework, no CDN scripts. Blueprint: "V18.0 Digital Estate Transformation, Master Blueprint V1.1".
+**Released:** 8 December 2026
 
-## Layout
-- `site/` — deployable output (upload contents to the repo root; `.nojekyll` included).
-- `_build/` — generator: `build.py`, `content/` (verbatim page fragments), `data/*.json` (hub content), `assets/`, `legacy.json` (old URL redirects), `lastmod.json`, `sw.template.js`, `check.py`.
+## What changed
 
-## Rebuild
-    pip install beautifulsoup4 lxml
-    python3 -I _build/build.py site
-    python3 -I _build/check.py site <reference_dir>   # text fidelity + missing refs
+- **Visual style:** Full redesign to clean Corporate aesthetic (navy / slate / gold accents).
+- **Structure:** Three-portal system (Visitor / HR-Recruiter / Book-Publications-Reader) removed. Single unified site.
+- **Chrome:** Shared `assets/partials/header.html` and `footer.html` loaded on every page via `site.js`.
+- **Security:** Level-4 content protection (copy / right-click / select / common shortcuts blocked).
+- **Content:** Text and substance preserved; presentation modernised.
+- **Performance:** Minimal CSS/JS, no heavy frameworks, semantic HTML5.
 
-## Editing content
-- Hubs (About, Projects, Publications, Research, Home): edit `_build/data/*.json`, rebuild. Fields set to `null` (project category/stack/status/live/source) are intentionally empty — **new content needs owner approval** before being filled.
-- Portal pages: edit fragments in `_build/content/`.
-- Bump `VERSION`/`TODAY` in `build.py` for each release (cache names and asset versions derive from it).
+## File structure
 
-## Rollback
-Keep the previous release zip (e.g. 17.2.5 / 18.0.1). Rollback = replace repo contents with that zip's files and push; the service worker (versioned cache) updates on next visit, users see an "update available" toast.
+```
+/
+  index.html
+  about.html
+  vanshavali.html
+  resume.html
+  projects.html
+  publications.html
+  research.html
+  archives.html
+  blog.html
+  contact.html
+  sitemap.html
+  changelog.html
+  404.html
+  assets/
+    css/corporate.css
+    css/protect-l4.css
+    js/protect-l4.js
+    js/site.js
+    partials/header.html
+    partials/footer.html
+    images/brand/
+  policies/
+    privacy-policy.html
+    terms-of-use.html
+    copyright-policy.html
+    disclaimer.html
+    policy-center.html
+```
 
-## Release checklist
-1. Build, run `check.py` (0 text diffs, 0 missing refs).
-2. Test at 360/390/412 px: no horizontal scroll.
-3. Run Lighthouse (not run in the build sandbox) on `/`, `/about/`, `/publications/`, `/contact/`.
-4. Verify sitemap.xml (canonical URLs only, real lastmod), robots.txt (policy unchanged), `.well-known/security.txt`.
-5. Zip as release backup.
+## Local preview
 
-## Notes and limits
-- GitHub Pages cannot set HTTP headers: CSP is a `<meta>` (without `frame-ancestors`); HSTS/X-Frame-Options need a CDN/proxy. Do not add `includeSubDomains` HSTS without auditing all subdomains.
-- Fonts: Rasa (Gujarati), Noto Sans Devanagari (Hindi) load non-blocking from Google Fonts; self-hosting needs the font files added to `assets/fonts` and a CSS `@font-face` plus CSP `font-src 'self'`.
-- Private contact details (phone/address) are not used in new hubs; legacy pages keep original text per content-preservation rule — review and approve removal if desired.
-- Service worker file name remains `sw.js` (cache-safe, network-first navigation).
+Open `index.html` in a browser. Because header/footer are loaded via `fetch`, serve the folder with a local static server for full chrome (e.g. `npx serve .` or Python `http.server`).

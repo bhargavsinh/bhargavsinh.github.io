@@ -1,21 +1,23 @@
-/* Level-4 content security — deterrence only (not cryptographic DRM). V18.1.3 + retro bridge */
+/**
+ * Level 4 Content Protection — V21.2 Corporate
+ * Blocks: copy, cut, paste, context menu, select, drag, common shortcuts
+ */
 (function () {
   "use strict";
   try {
     var doc = document;
-    if (!doc.body) return;
-    doc.body.classList.add("is-protected", "l4-secure");
-    if (!doc.body.hasAttribute("data-protect")) doc.body.setAttribute("data-protect", "");
+    if (!doc.body || !doc.body.hasAttribute("data-protect")) return;
 
-    function editable(t) {
-      if (!t) return false;
-      if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return true;
-      if (t.isContentEditable) return true;
-      if (t.closest && t.closest("[data-allow-copy], .allow-copy, #search, .search, #search-input")) return true;
+    function editable(el) {
+      if (!el) return false;
+      var tag = (el.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return true;
+      if (el.isContentEditable) return true;
       return false;
     }
-    function isImg(t) {
-      return t && (t.tagName === "IMG" || (t.closest && t.closest("img, picture, .portal-img, .book-cover, .card-cover, .hero-media")));
+
+    function isImg(el) {
+      return el && (el.tagName || "").toLowerCase() === "img";
     }
 
     var imgs = doc.querySelectorAll("img");
@@ -26,7 +28,7 @@
 
     function block(e) {
       if (editable(e.target)) return;
-      if (e.type === "contextmenu" && e.target && e.target.closest && e.target.closest("a, button, [data-search], .ib, .btn")) return;
+      if (e.type === "contextmenu" && e.target && e.target.closest && e.target.closest("a, button, [data-search], .btn")) return;
       e.preventDefault();
       return false;
     }
@@ -61,24 +63,6 @@
         }
       } catch (e2) {}
     }, true);
-
-    // Load Early-2000s shell on every protected page
-    try {
-      if (!window.__RETRO_APPLY__) {
-        var dr = document.documentElement.getAttribute("data-root");
-        var root = (dr === "" || dr === ".") ? "" : (dr ? (dr.endsWith("/") ? dr : dr + "/") : "");
-        if (!root) {
-          var path = location.pathname || "/";
-          var segs = path.split("/").filter(Boolean);
-          if (segs.length && segs[segs.length - 1].indexOf(".") !== -1) segs.pop();
-          root = segs.map(function () { return "../"; }).join("");
-        }
-        var s = document.createElement("script");
-        s.src = root + "assets/js/retro-apply.js?v=20.3.0";
-        s.async = false;
-        (document.body || document.documentElement).appendChild(s);
-      }
-    } catch (eRetro) {}
   } catch (err) {
     if (window.console) console.error(err);
   }

@@ -1,173 +1,52 @@
-<!doctype html>
-<html lang="en" data-root="">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Changelog | BHARGAVSINH SISODIYA</title>
-<meta name="description" content="Release history of the Bhargavsinh Sisodiya digital portfolio.">
-<meta name="author" content="Bhargavsinh Sisodiya">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#080808">
-<meta name="color-scheme" content="dark light">
-<link rel="canonical" href="https://bhargavsinh.github.io/changelog.html">
-<meta property="og:site_name" content="BHARGAVSINH SISODIYA">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Changelog | BHARGAVSINH SISODIYA">
-<meta property="og:description" content="Release history of the Bhargavsinh Sisodiya digital portfolio.">
-<meta property="og:url" content="https://bhargavsinh.github.io/changelog.html">
-<meta property="og:image" content="https://bhargavsinh.github.io/assets/images/social/og-default.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Changelog | BHARGAVSINH SISODIYA">
-<meta name="twitter:description" content="Release history of the Bhargavsinh Sisodiya digital portfolio.">
-<meta name="twitter:image" content="https://bhargavsinh.github.io/assets/images/social/og-default.webp">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="assets/images/brand/brand-mark-192.png">
-<link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=18.1.0">
-  <link rel="stylesheet" href="assets/css/bento-editorial.css?v=18.2.0">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rasa:wght@400;500;600;700&display=swap" media="print" data-fonts>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rasa:wght@400;500;600;700&display=swap"></noscript>
-<script src="assets/js/theme.js?v=18.1.0"></script>
-<link rel="stylesheet" href="assets/css/swiss.css?v=19.0.0">
-  <link rel="stylesheet" href="assets/css/kingdom.css?v=19.0.1">
-  <link rel="stylesheet" href="assets/css/v19-0-2-fixes.css?v=19.0.2">
-  <link rel="stylesheet" href="assets/css/darbar-gate.css?v=19.0.4">
-  <link rel="stylesheet" href="assets/css/ux-friendly.css?v=19.0.5">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Bhargavsinh">
-  <link rel="stylesheet" href="assets/css/footer-chart.css?v=19.0.5">
-  <!-- Partials: assets/partials/header-home.html + footer-home.html -->
-<link rel="stylesheet" href="assets/css/retro-2000s.css?v=20.3.0">
-<link rel="stylesheet" href="assets/css/lang-fonts.css?v=20.4.3">
-  <link rel="stylesheet" href="assets/css/protect-l4.css?v=18.1.3">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog | Bhargavsinh Sisodiya</title>
+  <link rel="icon" type="image/png" href="assets/images/brand/brand-mark-192.png">
+  <link rel="stylesheet" href="assets/css/corporate.css?v=21.4">
+  <link rel="stylesheet" href="assets/css/protect-l4.css?v=21.4">
 </head>
-<body class="plain" data-protect data-shell="home">
-<div data-include="header"></div>
-<main class="page" id="main">
-<header class="hero"><p class="eyebrow">Release notes</p><h1>Changelog</h1></header>
-<div class="stack"><div class="box"><h2>V19.0.3 — 2026-11-14</h2><h3>Sitemap, search &amp; audit</h3><ul><li>Rebuilt sitemap.xml</li><li>Rebuilt search-index.json</li><li>CHANGELOG.md added</li></ul></div><div class="box">
-<h2>V18.2.1 — 2026-11-06</h2>
-<h3>Blueprint V1.1 implementation (Royal Editorial × Digital Institution)</h3>
-<ul>
-<li>New design system: obsidian / ivory / royal gold, serif headings, accessible-gold text on light surfaces</li>
-<li>Typography: Rasa for Gujarati, Noto Sans Devanagari for Hindi, system sans-serif for English body, editorial serif for English headings; fonts load without blocking render</li>
-<li>New information architecture: Home, About, Projects, Publications, Research &amp; Heritage, Contact (hub pages), with the three portals preserved at their existing URLs</li>
-<li>Home rebuilt: identity, introduction, featured projects, publications, research &amp; heritage, institutional presence, portals, contact</li>
-<li>Hub pages are generated from data/profile.json, projects.json, publications.json and research.json — every string in them is verbatim existing site text</li>
-<li>Publications: searchable and filterable digital library</li>
-<li>Global primary navigation plus a portal sub-bar on every portal page; breadcrumbs</li>
-<li>Accessibility: contrast-checked palette, labelled landmarks, descriptive link names, visible focus, reduced-motion support</li>
-<li>Performance: no render-blocking font stylesheet, 64 px and 128 px brand-mark variants with srcset, explicit image dimensions, versioned asset URLs</li>
-<li>Security: strict meta CSP (no frame-ancestors), no inline scripts or styles, rel=&quot;noopener noreferrer&quot; on every external link, security.txt</li>
-<li>Sitemap lists canonical URLs only, with real lastmod values</li>
-<li>Service worker: network-first pages, update prompt, stale cache purge on activate</li>
-<li>Fixed: pwriter output used literal &quot;\n&quot; and mis-counted words; pushtidoctor.html redirect target</li>
-<li>All earlier URLs keep working (legacy root redirects retained)</li>
-</ul>
-</div><div class="box">
-<h2>V17.5.2 — 2026-11-05</h2>
-<h3>Debug &amp; Stability</h3>
-<ul>
-<li>Fixed critical syntax error in <code>site-search.js</code> (<code>escapeHtml</code> function) that prevented client-side search from loading</li>
-<li>Fixed broken object literals in <code>content-data.js</code> (empty object + missing brace for publications entry) that broke portfolio content rails</li>
-<li>Aligned index footer version badge to <strong>V17.5.2</strong></li>
-<li>Sitemap &amp; Changelog refreshed</li>
-</ul>
-<h3>Carried from V17.5</h3>
-<ul>
-<li>Book cover images on individual book pages</li>
-<li>Resume portrait (<code>hr-portrait-square.webp</code>)</li>
-<li>Policy pages refreshed (version / scripts / last-updated stamps)</li>
-<li>Headers &amp; footers → V17.5.2</li>
-</ul>
-</div><div class="box">
-<h2>V17.4 — 2026-10-19</h2>
-<h3>UX &amp; PWA</h3>
-<ul>
-<li>Client-side site search (titles / portals)</li>
-<li>PWA: v17.4 cache, broader precache, install hint, update toast</li>
-<li>HR visual polish (cards, chips, primary CTAs)</li>
-<li>Accessibility: skip targets, contrast helpers, 44px controls</li>
-<li>Performance: lazy-load non-header images, cache-bust <code>?v=17.4</code></li>
-<li>Maintenance: changelog page, sitemap links in footers</li>
-</ul>
-</div><div class="box">
-<h2>V17.3</h2>
-<ul>
-<li>Logo as brand mark, Netflix palette, progress bar, back-to-top, print attribution</li>
-</ul>
-</div><div class="box">
-<h2>V17.2</h2>
-<ul>
-<li>Netflix Red text accents, copy / right-click deterrence</li>
-</ul>
-</div><div class="box">
-<h2>V17.1</h2>
-<ul>
-<li>Monochrome pass, SW cache upgrade, audit documentation</li>
-</ul>
-</div><div class="box">
-<h2>V17.0 — 2026-10-13</h2>
-<h3>Identity</h3>
-<ul>
-<li>Legal/display name standardised to <strong>BHARGAVSINH SISODIYA</strong> across UI copy and brand wordmark (BHARGAV<strong>SINH</strong>).</li>
-</ul>
-<h3>Policy &amp; Governance</h3>
-<ul>
-<li><strong>Policy Center</strong> (<code>Visitor/policy-center.html</code>)</li>
-<li>New: Cookie &amp; Tracking, Copyright &amp; IP, Content &amp; Editorial, Data Retention &amp; Deletion, Accessibility Statement, Third-Party Services</li>
-<li>Existing Privacy &amp; Terms retained and linked from the hub</li>
-<li>Footer links to Policy Center on all portals</li>
-</ul>
-<h3>UX</h3>
-<ul>
-<li><code>site-utils.js</code>: back-to-top, font-size controls, reading progress bar on long pages</li>
-<li>Wired across portal content pages</li>
-</ul>
-<h3>Security / honesty</h3>
-<ul>
-<li>Policies match static + Formspree reality; no misleading “ultra security” claims</li>
-</ul>
-<h3>Carried forward from V16.6</h3>
-<ul>
-<li>B.M.S. cinematic intro, three-portal architecture, offline/404 pages</li>
-</ul>
-</div><div class="box">
-<h2>V16.6</h2>
-<ul>
-<li>Netflix-inspired B.M.S. intro wordmark</li>
-</ul>
-</div><div class="box">
-<h2>V16.5</h2>
-<ul>
-<li>Audit fixes: SW offline fallback, sitemap, privacy Formspree disclosure</li>
-</ul></div></div>
-</main>
-<div data-include="footer"></div>
-<div class="tools" id="tools">
-  <button class="ib" type="button" id="fs-up" aria-label="Increase text size">A+</button>
-  <button class="ib" type="button" id="fs-down" aria-label="Decrease text size">A−</button>
-  <button class="ib" type="button" id="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"><span>A new version is available.</span><button class="btn primary" type="button">Update</button></div>
-<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
-  <div class="search-box">
-    <input id="search-input" type="search" placeholder="Search pages — about, genealogy, સત્યની શોધ…" autocomplete="off" aria-label="Search the site">
-    <div class="search-res" id="search-res"></div>
-    <div class="search-hint"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
-  </div>
-</div>
-<script src="assets/js/site.js?v=18.1.0" defer></script>
-  <script src="assets/js/protect-l4.js?v=18.1.3" defer>></script>
-  <script src="assets/js/darbar-gate.js?v=19.0.4"></script>
-  <script src="assets/js/footer-chart.js?v=19.0.5" defer></script>
-  <script src="assets/js/load-partials.js"></script>
-<script src="assets/js/retro-apply.js?v=20.3.0"></script>
+<body data-protect>
+  <div data-include="header"></div>
+  <main id="main-content">
+    <div class="page-header">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a> · Changelog</nav>
+        <h1>Changelog</h1>
+      </div>
+    </div>
+    <div class="container">
+      <div class="content">
+        <h2>V21.4 — Corporate (8 Dec 2026)</h2>
+        <ul>
+          <li>Full content of the original portfolio added to every page: About (all 13 sections), Vanshavali (full genealogy with search), Resume, Projects, Publications (filterable), Research, Contact (appointment form), Blog, Mewar History, Anand Vihar Bhavan, Archives and all book pages</li>
+          <li>12 policy pages restored in full under /policies/ (Privacy, Terms, Copyright, Disclaimer, Cookies, Grievance, Accessibility, Data Retention, Content Editorial, Third-Party, Book Reading, Policy Center)</li>
+          <li>Home page enriched with About summary, Publications and Official Links from the original data</li>
+          <li>New assets/css/content.css (original components in the corporate palette) and assets/js/content.js (tabs, filters, forms)</li>
+          <li>Images, Adishila font (Sanskrit), JSON data, robots.txt, security.txt and .well-known added; portal images removed</li>
+          <li>Policy wording itself unchanged from the original (legal review/amendment pending)</li>
+        </ul>
+        <h2>V21.3 — Corporate (8 Dec 2026)</h2>
+        <ul>
+          <li>All unique pages from the former 3 portals (Visitor, HR-Recruiter, Book-Publications-Reader) brought into the main site</li>
+          <li>Enriched About, Vanshavali, Resume with original portal content</li>
+          <li>Added: ghostwriting, satyanisodh, astitva-garima, mahabharat-rajdharma, pushtimarg, pushtimarg-ma-gruh-seva, anandviharbhavan, mewad-history-blog, pwriter, otherlinks</li>
+          <li>Corporate style + shared header/footer + Level-4 protection retained</li>
+        </ul>
+        <h2>V21.3 — Corporate (8 Dec 2026)</h2>
+        <ul>
+          <li>Complete visual redesign to Corporate style</li>
+          <li>Three-portal system removed — single unified site</li>
+          <li>Shared header.html and footer.html</li>
+          <li>Level-4 content protection site-wide</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <div data-include="footer"></div>
+  <script src="assets/js/protect-l4.js?v=21.4"></script>
+  <script src="assets/js/site.js?v=21.4"></script>
 </body>
 </html>
