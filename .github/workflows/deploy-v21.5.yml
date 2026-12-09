@@ -1,0 +1,59 @@
+name: Deploy V21.5 from BMS_V21.5.zip
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'BMS_V21.5.zip'
+      - '.github/workflows/deploy-v21.5.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract BMS_V21.5.zip and replace root
+        run: |
+          set -euo pipefail
+          ZIP="BMS_V21.5.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/v21-extract
+          mkdir -p /tmp/v21-extract
+          unzip -q "$ZIP" -d /tmp/v21-extract
+          test -f /tmp/v21-extract/index.html
+
+          # Keep zip, .git, .github and this workflow; remove everything else at root
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name '.git' \
+            ! -name '.github' \
+            ! -name "$ZIP" \
+            ! -name 'bhargavsinh.github.io-18.1.0.zip' \
+            -exec rm -rf {} +
+
+          # Copy extracted site to repo root
+          cp -a /tmp/v21-extract/. .
+
+          ls -la
+          test -f index.html
+          test -d assets
+          test -d policies
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "V21.5: deploy site from BMS_V21.5.zip (replace old version)"
+          git push origin HEAD:main
