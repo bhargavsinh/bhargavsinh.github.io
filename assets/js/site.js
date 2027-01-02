@@ -10,7 +10,6 @@
     var path = location.pathname || "/";
     var segs = path.split("/").filter(Boolean);
     if (segs.length && segs[segs.length - 1].indexOf(".") !== -1) segs.pop();
-    // policies/ is one level deep
     if (segs.length && segs[segs.length - 1] === "policies") {
       return "../";
     }
@@ -23,10 +22,7 @@
     return fetch(root + "assets/partials/" + file)
       .then(function (response) {
         if (!response.ok) {
-          throw new Error(
-            "Partial load failed: " +
-            file + " — HTTP " + response.status
-          );
+          throw new Error("Partial load failed: " + file + " — HTTP " + response.status);
         }
         return response.text();
       })
@@ -42,10 +38,7 @@
       .catch(function (error) {
         console.error(error);
         el.innerHTML =
-          '<p role="alert">' +
-          'Website navigation could not be loaded. ' +
-          'Please refresh the page.' +
-          '</p>';
+          '<p role="alert">Website navigation could not be loaded. Please refresh the page.</p>';
       });
   }
 
@@ -126,16 +119,23 @@
     });
   }
 
-  // Policy Center v3.0 Acceptance Gate
+  // Policy Center v3.0 Acceptance Gate (detailed, two required checkboxes)
   function initPolicyGate() {
     var box = document.getElementById("policyBox");
-    var check = document.getElementById("agreeCheck");
+    var check1 = document.getElementById("agreeCheck");
+    var check2 = document.getElementById("nonCommercialCheck");
     var accept = document.getElementById("acceptBtn");
     var decline = document.getElementById("declineBtn");
     var KEY = "bhargav_policy_v3_accepted";
     var VER = "3.0-2026-12-09";
 
-    if (!box || !check || !accept || !decline) return;
+    if (!box || !check1 || !check2 || !accept || !decline) return;
+
+    function updateAcceptState() {
+      var ok = check1.checked && check2.checked;
+      accept.disabled = !ok;
+      accept.style.opacity = ok ? "1" : "0.45";
+    }
 
     if (localStorage.getItem(KEY) !== VER) {
       box.style.display = "flex";
@@ -143,12 +143,12 @@
       box.style.display = "none";
     }
 
-    check.addEventListener("change", function () {
-      accept.disabled = !check.checked;
-      accept.style.opacity = check.checked ? "1" : "0.5";
-    });
+    check1.addEventListener("change", updateAcceptState);
+    check2.addEventListener("change", updateAcceptState);
+    updateAcceptState();
 
     accept.addEventListener("click", function () {
+      if (!check1.checked || !check2.checked) return;
       try {
         localStorage.setItem(KEY, VER);
         localStorage.setItem("bhargav_policy_date", new Date().toISOString());
@@ -159,11 +159,11 @@
     decline.addEventListener("click", function () {
       try { localStorage.removeItem(KEY); } catch (e) {}
       document.body.innerHTML =
-        '<div style="text-align:center;padding:60px;font-family:system-ui;">' +
-        '<h2>Policy Not Accepted</h2>' +
-        '<p>Portfolio જોવા માટે Policy Center v3.0 Accept કરવી જરૂરી છે.</p>' +
-        '<p style="font-size:13px;color:#666;">Grievance: bhargavsinh.bca@gmail.com</p>' +
-        '<button onclick="location.reload()" style="padding:10px 18px;border-radius:8px;border:0;background:#111;color:#fff;">ફરી પ્રયાસ કરો</button>' +
+        '<div style="text-align:center;padding:60px;font-family:system-ui,-apple-system,sans-serif;max-width:480px;margin:0 auto;">' +
+        '<h2 style="margin:0 0 12px;">Access Declined</h2>' +
+        '<p style="line-height:1.6;color:#333;">You must accept the Policy Centre (Version 3.0) to view this Portfolio.</p>' +
+        '<p style="font-size:13px;color:#666;margin-top:8px;">Grievance Officer: bhargavsinh.bca@gmail.com</p>' +
+        '<button onclick="location.reload()" style="margin-top:20px;padding:11px 20px;border-radius:8px;border:0;background:#111;color:#fff;font-weight:600;cursor:pointer;">Try again</button>' +
         '</div>';
     });
   }
