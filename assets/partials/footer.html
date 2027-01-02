@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="assets/css/footer.css?v=21.6">
+<link rel="stylesheet" href="assets/css/footer.css?v=21.7">
 <footer class="site-footer" role="contentinfo">
   <div class="footer-inner">
     <div class="footer-grid">
@@ -64,7 +64,7 @@
       </nav>
     </div>
     <div class="footer-bottom">
-      <div>© 2027 Bhargavsinh Sisodiya · All rights reserved · V21.6 Corporate</div>
+      <div>© 2027 Bhargavsinh Sisodiya · All rights reserved · V21.7 Corporate</div>
       <div class="footer-bottom-links">
         <a href="sitemap.html">Sitemap</a>
         <a href="changelog.html">Changelog</a>
@@ -74,3 +74,78 @@
     </div>
   </div>
 </footer>
+
+<!-- Policy Acceptance Box - As per Policy Center v3.0 START -->
+<div id="policyBox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:9999; align-items:flex-end; justify-content:center; padding:0;">
+  <div style="background:#fff; max-width:620px; width:100%; border-radius:18px 18px 0 0; padding:22px; font-family:system-ui; color:#111; max-height:88vh; overflow:auto;">
+    <h3 style="margin:0 0 6px; font-size:19px;">Policy Center • Version 3.0</h3>
+    <p style="font-size:13.5px; line-height:1.6; color:#444; margin:0 0 12px;">
+      આ Portfolio <b>bhargavsinh.github.io</b> નો ઉપયોગ કરતા પહેલા કૃપા કરીને Policy Center વાંચો.
+      Effective: <b>09 December 2026</b> • Operator: Bhargavsinh Mahendrasinh Sisodiya
+    </p>
+
+    <div style="background:#f6f6f6; border-radius:10px; padding:12px; font-size:13px; line-height:1.7;">
+      • <b>Terms of Use</b> - ફક્ત Personal, Non-Commercial Viewing. Copy / Scraping / Republish Prohibited.<br>
+      • <b>Privacy Policy (DPDP Act, 2023)</b> - Data ફક્ત Form / Email થી જ લેવાય છે. No Advertising Trackers.<br>
+      • <b>Copyright Policy</b> - બધું Content Copyright Act, 1957 હેઠળ Protected છે. Fair Dealing s.52 મુજબ જ માન્ય.<br>
+      • <b>Cookies Policy</b> - ફક્ત Essential localStorage (Theme, Preference). No Marketing Pixels.<br>
+      • <b>Grievance</b> - Acknowledgement 24 Hours માં, Disposal 15 Days માં. Email: bhargavsinh.bca@gmail.com
+    </div>
+
+    <label style="display:flex; gap:10px; align-items:flex-start; font-size:13.5px; line-height:1.5; cursor:pointer; margin-top:14px;">
+      <input type="checkbox" id="agreeCheck" style="margin-top:3px; width:18px; height:18px;">
+      <span>હું <a href="/policies/policy-center.html" target="_blank" rel="noopener" style="color:#0b5fff; font-weight:600;">Policy Center (All Policies v3.0)</a> વાંચી છે અને સ્વીકારું છું. હું સમજું છું કે Content ને પરવાનગી વગર Copy / AI Training માટે વાપરી શકાશે નહીં.</span>
+    </label>
+
+    <label style="display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.5; cursor:pointer; margin-top:10px;">
+      <input type="checkbox" id="essentialCheck" checked disabled style="margin-top:3px; width:18px; height:18px;">
+      <span>Essential Storage (Theme / Consent Record) ને હું સમજું છું. આ વગર Site ચાલશે નહીં. <a href="/policies/cookies-policy.html" target="_blank" style="color:#0b5fff;">Cookies Policy</a></span>
+    </label>
+
+    <div style="display:flex; gap:10px; margin-top:18px;">
+      <button id="acceptBtn" disabled style="flex:1; padding:13px; border:0; border-radius:10px; background:#111; color:#fff; font-weight:700; cursor:pointer; opacity:0.5;">Accept & Continue</button>
+      <button id="declineBtn" style="padding:13px 16px; border:1px solid #ddd; border-radius:10px; background:#fff; cursor:pointer;">Decline</button>
+    </div>
+    <p style="font-size:11px; color:#888; margin:12px 0 0; text-align:center;">
+      Consent Record: Browser માં જ Save થશે (Data Retention Policy મુજબ 3 વર્ષ સુધી). Withdraw કરવા માટે Grievance Officer ને Email કરો.<br>
+      <a href="/policies/policy-center.html" target="_blank" style="color:#888;">View Full Policy Center →</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('policyBox');
+    var check = document.getElementById('agreeCheck');
+    var accept = document.getElementById('acceptBtn');
+    var decline = document.getElementById('declineBtn');
+    var KEY = 'bhargav_policy_v3_accepted';
+    var VER = '3.0-2026-12-09';
+
+    if (!box || !check || !accept || !decline) return;
+
+    // જો v3.0 પહેલા Accept કર્યું હોય તો ફરી બતાવવું - Version બદલાય તો ફરી Accept જોઈએ
+    if (localStorage.getItem(KEY) !== VER) {
+      box.style.display = 'flex';
+    } else {
+      box.style.display = 'none';
+    }
+
+    check.addEventListener('change', function () {
+      accept.disabled = !check.checked;
+      accept.style.opacity = check.checked ? '1' : '0.5';
+    });
+
+    accept.addEventListener('click', function () {
+      localStorage.setItem(KEY, VER);
+      localStorage.setItem('bhargav_policy_date', new Date().toISOString());
+      box.style.display = 'none';
+    });
+
+    decline.addEventListener('click', function () {
+      localStorage.removeItem(KEY);
+      document.body.innerHTML = '<div style="text-align:center; padding:60px; font-family:system-ui;"><h2>Policy Not Accepted</h2><p>Portfolio જોવા માટે Policy Center v3.0 Accept કરવી જરૂરી છે.</p><p style="font-size:13px; color:#666;">Grievance: bhargavsinh.bca@gmail.com</p><button onclick="location.reload()" style="padding:10px 18px; border-radius:8px; border:0; background:#111; color:#fff;">ફરી પ્રયાસ કરો</button></div>';
+    });
+  })();
+</script>
+<!-- Policy Acceptance Box - As per Policy Center v3.0 END -->
