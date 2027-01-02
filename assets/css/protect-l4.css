@@ -1,39 +1,44 @@
-/* Level 4 Content Protection — V21.6 Corporate (Improved)
-   - Allow normal text selection (accessibility + quoting of literature/genealogy)
-   - Strong image protection
-   - Soft print friction
+/* Level 4 Content Protection — V21.7 Corporate (Strict)
+   Full front-end content security
 */
 
-body[data-protect] img.protected,
-body[data-protect] img {
-  -webkit-user-drag: none;
-  user-drag: none;
-  -webkit-user-select: none;
-  user-select: none;
-  pointer-events: auto;
+body[data-protect] {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
 }
 
-/* Allow text selection everywhere else (forms already work) */
 body[data-protect] input,
 body[data-protect] textarea,
 body[data-protect] [contenteditable="true"] {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  -ms-user-select: text;
-  user-select: text;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
 }
 
-/* Soft print protection — still discourages casual full-page print scraping */
+body[data-protect] img.protected,
+body[data-protect] img {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  pointer-events: auto;
+}
+
 @media print {
-  body[data-protect] img.protected {
+  body[data-protect] * {
     visibility: hidden !important;
   }
   body[data-protect]::after {
-    content: "© Bhargavsinh Sisodiya — Content is protected. For authorised use only.";
+    content: "Content protected. Printing is disabled. © Bhargavsinh Sisodiya";
+    visibility: visible !important;
     display: block;
     text-align: center;
-    padding: 1.5rem;
-    font-size: 0.95rem;
-    color: #334155;
+    padding: 2rem;
+    font-size: 1.1rem;
+    color: #0f172a;
   }
 }

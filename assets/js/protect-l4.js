@@ -1,10 +1,11 @@
 /**
- * Level 4 Content Protection — V21.6 Corporate (Improved)
- * Goals:
- *  - Protect images from casual drag / save
- *  - Soften text selection (allow normal reading & quoting of heritage/literature content)
- *  - Keep basic anti-hotlink / anti-scraping friction without breaking accessibility
- *  - Fail silently, never break page functionality
+ * Level 4 Content Protection — V21.7 Corporate (Strict)
+ * Full front-end content security:
+ *  - Block text selection, copy, cut, paste
+ *  - Block context menu, drag, selectstart
+ *  - Block common keyboard shortcuts (Ctrl+C/X/A/S/U/P)
+ *  - Protect all images
+ *  - Fail silently
  */
 (function () {
   "use strict";
@@ -25,50 +26,67 @@
       return el && (el.tagName || "").toLowerCase() === "img";
     }
 
-    // Mark all images as protected (non-draggable)
+    // Protect all images
     var imgs = doc.querySelectorAll("img");
     for (var i = 0; i < imgs.length; i++) {
       imgs[i].classList.add("protected");
       imgs[i].setAttribute("draggable", "false");
-      imgs[i].setAttribute("loading", imgs[i].getAttribute("loading") || "lazy");
     }
 
-    // Soft context-menu: block only on images, allow on links/buttons/inputs
-    doc.addEventListener("contextmenu", function (e) {
+    function block(e) {
       if (isEditable(e.target)) return;
-      if (e.target && e.target.closest && e.target.closest("a, button, [data-search], .btn, .nav-main, .submenu")) return;
-      if (isImage(e.target) || (e.target.closest && e.target.closest("img"))) {
-        e.preventDefault();
-        return false;
+      // Allow context menu on interactive elements
+      if (e.type === "contextmenu" && e.target && e.target.closest &&
+          e.target.closest("a, button, [data-search], .btn, .nav-toggle, .sub-toggle")) {
+        return;
       }
-      // Allow normal context menu on text for accessibility & quoting
-    }, true);
+      e.preventDefault();
+      return false;
+    }
 
-    // Block drag of images
-    doc.addEventListener("dragstart", function (e) {
-      if (isImage(e.target) || (e.target.closest && e.target.closest("img"))) {
-        e.preventDefault();
-        return false;
-      }
-    }, true);
+    // Block copy, cut, paste, contextmenu, selectstart, dragstart
+    ["copy", "cut", "paste", "contextmenu", "selectstart", "dragstart"].forEach(function (ev) {
+      doc.addEventListener(ev, function (e) {
+        if (ev === "dragstart") {
+          if (isImage(e.target) || !isEditable(e.target)) {
+            e.preventDefault();
+            return false;
+          }
+          return;
+        }
+        return block(e);
+      }, true);
+    });
 
-    // Soft keyboard protection: only block common "save page / view source" when not in form fields
+    // Keyboard shortcuts
     doc.addEventListener("keydown", function (e) {
       if (isEditable(e.target)) return;
       var k = (e.key || "").toLowerCase();
       var mod = e.ctrlKey || e.metaKey;
-      // Block Ctrl/Cmd + S (save), U (view source), P (print) only
-      if (mod && (k === "s" || k === "u" || k === "p")) {
+      if (mod && (k === "c" || k === "x" || k === "a" || k === "s" || k === "u" || k === "p" || k === "v")) {
+        e.preventDefault();
+        return false;
+      }
+      // F12 / Ctrl+Shift+I (basic)
+      if (e.key === "F12" || (mod && e.shiftKey && (k === "i" || k === "j" || k === "c"))) {
         e.preventDefault();
         return false;
       }
     }, true);
 
-    // Optional: light print protection (CSS already handles most)
-    // We no longer aggressively clear text selection — heritage & literary content should be quotable.
+    // Clear any selection that somehow appears
+    doc.addEventListener("mouseup", function (e) {
+      if (isEditable(e.target)) return;
+      try {
+        var sel = window.getSelection && window.getSelection();
+        if (sel && sel.toString() && sel.toString().length > 0) {
+          var an = sel.anchorNode && (sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode);
+          if (!isEditable(an)) sel.removeAllRanges();
+        }
+      } catch (err) {}
+    }, true);
 
   } catch (err) {
-    // Silent fail — never break the page
     if (typeof console !== "undefined" && console.warn) {
       console.warn("[protect-l4] non-fatal:", err);
     }
