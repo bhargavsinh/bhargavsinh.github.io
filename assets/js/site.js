@@ -1,6 +1,7 @@
 /**
- * V21.5 Corporate — Site utilities
- * Loads shared header.html / footer.html and runs the responsive menu
+ * V21.7 Corporate — Site utilities
+ * Loads shared header.html / footer.html, runs responsive menu,
+ * and initializes Policy Center v3.0 acceptance gate
  */
 (function () {
   "use strict";
@@ -32,7 +33,7 @@
       .then(function (html) {
         if (root) {
           html = html.replace(
-            /(href|src)="(?!https?:|mailto:|data:|#)/g,
+            /(href|src)="(?!https?:|mailto:|data:|#|\/)/g,
             '$1="' + root
           );
         }
@@ -78,6 +79,7 @@
 
     items.forEach(function (it) {
       var btn = it.querySelector(".sub-toggle");
+      if (!btn) return;
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
         var willOpen = !it.classList.contains("open");
@@ -92,12 +94,15 @@
           var first = it.querySelector(".submenu a"); if (first) first.focus();
         }
       });
-      it.querySelector(".submenu").addEventListener("keydown", function (e) {
-        var links = Array.prototype.slice.call(it.querySelectorAll(".submenu a"));
-        var i = links.indexOf(document.activeElement);
-        if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
-        else if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
-      });
+      var submenu = it.querySelector(".submenu");
+      if (submenu) {
+        submenu.addEventListener("keydown", function (e) {
+          var links = Array.prototype.slice.call(it.querySelectorAll(".submenu a"));
+          var i = links.indexOf(document.activeElement);
+          if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+        });
+      }
     });
 
     document.addEventListener("click", function (e) {
@@ -107,12 +112,59 @@
       if (e.key === "Escape") {
         var openItem = items.filter(function (i) { return i.classList.contains("open"); })[0];
         closeItems();
-        if (openItem) openItem.querySelector(".sub-toggle").focus();
-        else if (mq.matches && nav.classList.contains("open")) { setMenu(false); if (toggle) toggle.focus(); }
+        if (openItem) {
+          var st = openItem.querySelector(".sub-toggle");
+          if (st) st.focus();
+        } else if (mq.matches && nav.classList.contains("open")) {
+          setMenu(false);
+          if (toggle) toggle.focus();
+        }
       }
     });
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a") && mq.matches) setMenu(false);
+    });
+  }
+
+  // Policy Center v3.0 Acceptance Gate
+  function initPolicyGate() {
+    var box = document.getElementById("policyBox");
+    var check = document.getElementById("agreeCheck");
+    var accept = document.getElementById("acceptBtn");
+    var decline = document.getElementById("declineBtn");
+    var KEY = "bhargav_policy_v3_accepted";
+    var VER = "3.0-2026-12-09";
+
+    if (!box || !check || !accept || !decline) return;
+
+    if (localStorage.getItem(KEY) !== VER) {
+      box.style.display = "flex";
+    } else {
+      box.style.display = "none";
+    }
+
+    check.addEventListener("change", function () {
+      accept.disabled = !check.checked;
+      accept.style.opacity = check.checked ? "1" : "0.5";
+    });
+
+    accept.addEventListener("click", function () {
+      try {
+        localStorage.setItem(KEY, VER);
+        localStorage.setItem("bhargav_policy_date", new Date().toISOString());
+      } catch (e) {}
+      box.style.display = "none";
+    });
+
+    decline.addEventListener("click", function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      document.body.innerHTML =
+        '<div style="text-align:center;padding:60px;font-family:system-ui;">' +
+        '<h2>Policy Not Accepted</h2>' +
+        '<p>Portfolio જોવા માટે Policy Center v3.0 Accept કરવી જરૂરી છે.</p>' +
+        '<p style="font-size:13px;color:#666;">Grievance: bhargavsinh.bca@gmail.com</p>' +
+        '<button onclick="location.reload()" style="padding:10px 18px;border-radius:8px;border:0;background:#111;color:#fff;">ફરી પ્રયાસ કરો</button>' +
+        '</div>';
     });
   }
 
@@ -122,5 +174,6 @@
     loadPartial("[data-include='footer']", "footer.html", root)
   ]).then(function () {
     initNav();
+    initPolicyGate();
   });
 })();
